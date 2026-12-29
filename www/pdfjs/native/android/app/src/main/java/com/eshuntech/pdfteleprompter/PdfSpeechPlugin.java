@@ -66,7 +66,7 @@ public class PdfSpeechPlugin extends Plugin {
 
         int result = textToSpeech.speak(
             text,
-            TextToSpeech.QUEUE_FLUSH,
+            TextToSpeech.QUEUE_ADD,
             null,
             "PDF_TELEPROMPTER"
         );
