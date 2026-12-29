@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.eshuntech.pdft eleprompter",
+  "appName": "PDF Teleprompter",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#101827"
+  }
+}
