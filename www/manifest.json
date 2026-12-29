@@ -1,1 +1,25 @@
 
+{
+  "name": "PDF Teleprompter",
+  "short_name": "Teleprompter",
+  "description": "A professional PDF reading and teleprompter app with smooth scrolling, voice reading, adjustable settings and offline support.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "categories": [
+    "productivity",
+    "utilities",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
