@@ -32,6 +32,12 @@ jobs:
       - name: Create Android project
         run: npx cap add android
 
+      - name: Add native speech plugin
+        run: |
+          mkdir -p android/app/src/main/java/com/eshuntech/pdfteleprompter
+          cp native/android/app/src/main/java/com/eshuntech/pdfteleprompter/PdfSpeechPlugin.java android/app/src/main/java/com/eshuntech/pdfteleprompter/
+          cp native/android/app/src/main/java/com/eshuntech/pdfteleprompter/MainActivity.java android/app/src/main/java/com/eshuntech/pdfteleprompter/
+
       - name: Sync application
         run: npx cap sync android
 
