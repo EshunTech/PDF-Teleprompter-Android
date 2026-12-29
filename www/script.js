@@ -457,54 +457,251 @@ marginRange.addEventListener("input", function () {
   applyReadingMargin(this.value);
 });
 
+
 /* 17. VOICE READING */
 
-function loadVoices() {
-  voices = speechSynthesis.getVoices();
+/* CONNECT TO NATIVE ANDROID SPEECH */
 
-  voiceSelect.innerHTML = '<option value="">Default Voice</option>';
+const nativeSpeech =
+  window.Capacitor?.Plugins?.PdfSpeech || null;
 
-  voices.forEach(function (voice, index) {
-    const option = document.createElement("option");
+/* LOAD AVAILABLE VOICES */
 
-    option.value = index;
+async function loadVoices() {
 
-    option.textContent = voice.name + " (" + voice.lang + ")";
+  if (nativeSpeech) {
 
-    voiceSelect.appendChild(option);
-  });
+    try {
+
+      const result = await nativeSpeech.getVoices();
+
+      voices = result.voices || [];
+
+      voiceSelect.innerHTML =
+        '<option value="">Default Voice</option>';
+
+      voices.forEach(function (voice) {
+
+        const option = document.createElement("option");
+
+        option.value = voice.name;
+
+        option.textContent =
+          voice.name + " (" + voice.language + ")";
+
+        voiceSelect.appendChild(option);
+
+      });
+
+    } catch (error) {
+
+      console.log("Native voices are not ready yet:", error);
+
+    }
+
+    return;
+  }
+
+  if ("speechSynthesis" in window) {
+
+    voices = speechSynthesis.getVoices();
+
+    voiceSelect.innerHTML =
+      '<option value="">Default Voice</option>';
+
+    voices.forEach(function (voice, index) {
+
+      const option = document.createElement("option");
+
+      option.value = index;
+
+      option.textContent =
+        voice.name + " (" + voice.lang + ")";
+
+      voiceSelect.appendChild(option);
+
+    });
+
+  }
+
 }
 
-if ("speechSynthesis" in window) {
+/* INITIALIZE VOICES */
+
+if (nativeSpeech) {
+
+  loadVoices();
+
+} else if ("speechSynthesis" in window) {
+
   loadVoices();
 
   speechSynthesis.onvoiceschanged = loadVoices;
+
 }
 
+/* GET PDF TEXT */
+
 function getDocumentText() {
+
   const pages = document.querySelectorAll(".pdf-page");
 
   let fullText = "";
 
   pages.forEach(function (page) {
+
     fullText += page.dataset.text + "\n";
+
   });
 
   return fullText.trim();
+
 }
 
+/* WAIT FOR ANDROID SPEECH ENGINE */
+
+async function waitForNativeSpeech() {
+
+  for (let attempt = 0; attempt < 20; attempt++) {
+
+    try {
+
+      const result = await nativeSpeech.checkReady();
+
+      if (result.ready) {
+        return true;
+      }
+
+    } catch (error) {
+
+      console.log(error);
+
+    }
+
+    await new Promise(function (resolve) {
+
+      setTimeout(resolve, 250);
+
+    });
+
+  }
+
+  return false;
+
+}
+
+/* READ PDF USING ANDROID */
+
+async function startNativeVoice() {
+
+  const ready = await waitForNativeSpeech();
+
+  if (!ready) {
+
+    status.textContent =
+      "Android speech engine is not ready.";
+
+    return;
+
+  }
+
+  await stopVoice();
+
+  currentSpeechText = getDocumentText();
+
+  if (!currentSpeechText) {
+
+    status.textContent = "No readable text found in this PDF.";
+
+    return;
+
+  }
+
+  const selectedVoice = voiceSelect.value;
+
+  if (selectedVoice) {
+
+    try {
+
+      await nativeSpeech.setVoice({
+        name: selectedVoice
+      });
+
+    } catch (error) {
+
+      console.error("Voice selection error:", error);
+
+    }
+
+  }
+
+  isReadingVoice = true;
+
+  status.textContent = "Voice reading...";
+
+  try {
+
+    const chunkSize = 3000;
+
+    for (
+      let position = 0;
+      position < currentSpeechText.length;
+      position += chunkSize
+    ) {
+
+      if (!isReadingVoice) return;
+
+      const chunk = currentSpeechText.substring(
+        position,
+        position + chunkSize
+      );
+
+      await nativeSpeech.speak({
+        text: chunk,
+        rate: 1,
+        pitch: 1
+      });
+
+    }
+
+    if (isReadingVoice) {
+
+      status.textContent =
+        "Voice reading is in progress.";
+
+    }
+
+  } catch (error) {
+
+    console.error("Android voice error:", error);
+
+    isReadingVoice = false;
+
+    status.textContent = "Voice reading failed.";
+
+  }
+
+}
+
+/* READ PDF USING BROWSER */
+
 function readNextChunk() {
+
   if (!isReadingVoice) return;
 
   if (speechPosition >= currentSpeechText.length) {
+
     isReadingVoice = false;
+
     status.textContent = "Voice reading completed.";
+
     return;
+
   }
 
   const chunk = currentSpeechText.substring(
     speechPosition,
-    speechPosition + 180,
+    speechPosition + 180
   );
 
   speechPosition += 180;
@@ -514,37 +711,66 @@ function readNextChunk() {
   const selectedVoice = voiceSelect.value;
 
   if (selectedVoice !== "") {
+
     utterance.voice = voices[Number(selectedVoice)];
+
   }
 
   utterance.rate = 1;
 
   utterance.onend = function () {
+
     readNextChunk();
+
   };
 
   utterance.onerror = function () {
+
     isReadingVoice = false;
+
     status.textContent = "Voice reading stopped.";
+
   };
 
   speechSynthesis.speak(utterance);
+
 }
 
-function startVoice() {
-  if (!("speechSynthesis" in window)) {
-    status.textContent = "Voice reading is not supported.";
-    return;
-  }
+/* START VOICE READING */
+
+async function startVoice() {
 
   if (!pdfDocument) {
+
     status.textContent = "Please open a PDF first.";
+
     return;
+
   }
 
   if (renderedPages < pdfDocument.numPages) {
-    status.textContent = "Please wait for all pages to finish loading.";
+
+    status.textContent =
+      "Please wait for all pages to finish loading.";
+
     return;
+
+  }
+
+  if (nativeSpeech) {
+
+    await startNativeVoice();
+
+    return;
+
+  }
+
+  if (!("speechSynthesis" in window)) {
+
+    status.textContent = "Voice reading is not supported.";
+
+    return;
+
   }
 
   stopVoice();
@@ -552,32 +778,59 @@ function startVoice() {
   currentSpeechText = getDocumentText();
 
   if (!currentSpeechText) {
+
     status.textContent = "No readable text found in this PDF.";
+
     return;
+
   }
 
   speechPosition = 0;
+
   isReadingVoice = true;
 
   status.textContent = "Voice reading...";
 
   readNextChunk();
+
 }
+
+/* STOP VOICE READING */
 
 function stopVoice() {
+
   isReadingVoice = false;
 
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
+  if (nativeSpeech) {
+
+    return nativeSpeech.stop().catch(function (error) {
+
+      console.error("Could not stop Android speech:", error);
+
+    });
+
   }
+
+  if ("speechSynthesis" in window) {
+
+    speechSynthesis.cancel();
+
+  }
+
 }
+
+/* VOICE BUTTONS */
 
 readBtn.addEventListener("click", startVoice);
 
 stopVoiceBtn.addEventListener("click", function () {
+
   stopVoice();
+
   status.textContent = "Voice reading stopped.";
+
 });
+
 
 /* 18. FULL-SCREEN READING */
 
