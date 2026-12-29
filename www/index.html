@@ -1,1 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+    <link rel="manifest" href="manifest.json" />
+    <title>PDF Teleprompter</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="pdfjs/pdf.min.js"></script>
+  </head>
 
+  <body class="theme-light">
+    <header class="topbar" id="topbar">
+      <h2>PDF Teleprompter</h2>
+      <p>Read your PDF with smooth scrolling.</p>
+    </header>
+
+    <main>
+      <section id="welcome" class="welcome">
+        <h2>Welcome to PDF Teleprompter</h2>
+        <p>Upload a PDF document to begin reading.</p>
+
+        <input type="file" id="pdfInput" accept="application/pdf" hidden />
+
+        <button id="choosePdf" class="primary-btn">Choose PDF</button>
+      </section>
+
+      <section id="readerSection" hidden>
+        <div class="document-info" id="documentInfo">
+          <div>
+            <strong id="fileName">Document</strong>
+            <p>
+              Page <span id="currentPage">1</span> of
+              <span id="totalPages">0</span>
+            </p>
+          </div>
+
+          <button id="closePdfBtn" class="close-btn">Close PDF</button>
+        </div>
+
+        <div class="progress-container" id="progressContainer">
+          <div class="progress-track">
+            <div id="progressBar"></div>
+          </div>
+          <p id="progressText">0% completed</p>
+        </div>
+
+        <div class="reading-window" id="readingWindow">
+          <div id="pdfPages" class="pdf-pages"></div>
+        </div>
+
+        <p id="status">Ready.</p>
+
+        <div class="fullscreen-actions">
+          <button id="fullScreenBtn" class="fullscreen-btn">
+            ⛶ Full Screen Reading
+          </button>
+        </div>
+
+        <div class="controls" id="controls">
+          <div class="control-group">
+            <button id="startBtn" class="start-btn">▶ Start</button>
+            <button id="pauseBtn" class="pause-btn">❚❚ Pause</button>
+            <button id="resetBtn" class="reset-btn">↺ Reset</button>
+          </div>
+
+          <div class="setting">
+            <label for="speedRange">
+              Scrolling Speed: <span id="speedValue">20</span>
+            </label>
+            <input
+              type="range"
+              id="speedRange"
+              min="1"
+              max="100"
+              value="20"
+              step="1"
+            />
+          </div>
+
+          <div class="setting">
+            <label for="fontRange">
+              Document Size: <span id="fontValue">100%</span>
+            </label>
+            <input
+              type="range"
+              id="fontRange"
+              min="70"
+              max="150"
+              value="100"
+              step="1"
+            />
+          </div>
+
+          <div class="theme-section" id="themeSection">
+            <label for="themeSelect">Reading Theme</label>
+            <select id="themeSelect">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="sepia">Sepia</option>
+            </select>
+          </div>
+
+          <div class="margin-section">
+            <label for="marginRange">
+              Reading Margins: <span id="marginValue">10px</span>
+            </label>
+            <input
+              type="range"
+              id="marginRange"
+              min="0"
+              max="40"
+              value="10"
+              step="1"
+            />
+          </div>
+
+          <div class="voice-section">
+            <h3>Voice Reading</h3>
+
+            <label for="voiceSelect">Choose Voice</label>
+            <select id="voiceSelect">
+              <option value="">Default Voice</option>
+            </select>
+
+            <div class="control-group">
+              <button id="readBtn" class="start-btn">▶ Read Aloud</button>
+              <button id="stopVoiceBtn" class="pause-btn">■ Stop Voice</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- EXIT BUTTON IS NOW OUTSIDE THE HIDDEN FULLSCREEN ACTIONS -->
+    <button id="exitFullScreenBtn" class="exit-fullscreen-btn" hidden>
+      ✕ Exit Full Screen
+    </button>
+
+    <div class="floating-controls" id="floatingControls">
+      <button id="floatingStartBtn" class="floating-start">▶ Start</button>
+
+      <button id="floatingPauseBtn" class="floating-pause">❚❚ Pause</button>
+
+      <div class="floating-speed">
+        <label for="floatingSpeedRange">Speed</label>
+
+        <input
+          type="range"
+          id="floatingSpeedRange"
+          min="1"
+          max="100"
+          value="20"
+          step="1"
+        />
+
+        <span id="floatingSpeedValue">20</span>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
