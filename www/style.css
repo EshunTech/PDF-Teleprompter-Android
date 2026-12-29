@@ -1,1 +1,485 @@
+/* ==========================================
+   PDF TELEPROMPTER STYLES
+   ========================================== */
 
+:root {
+  --background: #101827;
+  --surface: #1e293b;
+  --surface-light: #334155;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --accent: #2563eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* HEADER */
+
+.topbar {
+  background: #0b1220;
+  padding: 18px;
+  text-align: center;
+  border-bottom: 1px solid #334155;
+}
+
+.topbar h2 {
+  margin: 0 0 6px;
+}
+
+.topbar p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 13px;
+}
+
+/* MAIN */
+
+main {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  padding: 15px;
+}
+
+/* WELCOME */
+
+.welcome {
+  text-align: center;
+  padding: 50px 15px;
+  background: var(--surface);
+  border-radius: 12px;
+  margin-top: 25px;
+}
+
+.welcome p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: white;
+  margin-top: 15px;
+}
+
+/* DOCUMENT INFORMATION */
+
+.document-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  padding: 13px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.document-info p {
+  color: var(--muted);
+  margin: 7px 0 0;
+  font-size: 13px;
+}
+
+.close-btn {
+  background: #991b1b;
+  color: white;
+  font-size: 12px;
+}
+
+/* PROGRESS */
+
+.progress-container {
+  margin: 12px 0;
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  background: #334155;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#progressBar {
+  width: 0%;
+  height: 100%;
+  background: #22c55e;
+  transition: width 0.1s linear;
+}
+
+#progressText {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+  margin: 6px 0;
+}
+
+/* PDF READING WINDOW */
+
+.reading-window {
+  width: 100%;
+  height: 65vh;
+  min-height: 350px;
+  overflow-y: auto;
+  overflow-x: auto;
+  background: white;
+  border-radius: 8px;
+  padding: 10px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pdf-pages {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pdf-page {
+  background: white;
+  margin: 0 auto 12px;
+}
+
+.pdf-page canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* STATUS */
+
+#status {
+  background: var(--surface);
+  color: var(--muted);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+/* CONTROLS */
+
+.controls {
+  background: var(--surface);
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+.control-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.start-btn {
+  background: #15803d;
+  color: white;
+}
+
+.pause-btn {
+  background: #b45309;
+  color: white;
+}
+
+.reset-btn {
+  background: #475569;
+  color: white;
+}
+
+.setting {
+  margin: 18px 0;
+}
+
+.setting label,
+.voice-section label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.setting input {
+  width: 100%;
+}
+
+input[type="range"] {
+  accent-color: #3b82f6;
+}
+
+/* THEMES */
+
+.theme-section,
+.margin-section,
+.voice-section {
+  background: var(--surface);
+  padding: 13px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+
+.theme-section label,
+.margin-section label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.theme-section select,
+.voice-section select {
+  width: 100%;
+  padding: 11px;
+  border-radius: 8px;
+  background: var(--surface-light);
+  color: white;
+  border: 1px solid #475569;
+}
+
+.margin-section input {
+  width: 100%;
+}
+
+body.theme-light .reading-window {
+  background: #ffffff;
+}
+
+body.theme-light .pdf-page {
+  background: #ffffff;
+}
+
+body.theme-light .pdf-page canvas {
+  filter: none;
+}
+
+body.theme-dark .reading-window {
+  background: #111827;
+}
+
+body.theme-dark .pdf-page {
+  background: #111827;
+}
+
+body.theme-dark .pdf-page canvas {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+
+body.theme-sepia .reading-window {
+  background: #f1e3c8;
+}
+
+body.theme-sepia .pdf-page {
+  background: #f1e3c8;
+}
+
+body.theme-sepia .pdf-page canvas {
+  filter: sepia(0.65);
+}
+
+/* VOICE */
+
+.voice-section h3 {
+  margin-top: 0;
+}
+
+.voice-section .control-group {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+/* FULL SCREEN BUTTONS */
+
+.fullscreen-actions {
+  margin: 15px 0;
+  text-align: center;
+}
+
+.fullscreen-btn {
+  width: 100%;
+  background: #2563eb;
+  color: white;
+}
+
+.exit-fullscreen-btn {
+  background: #dc2626;
+  color: white;
+  font-size: 14px;
+}
+
+/* FLOATING CONTROLS */
+
+.floating-controls {
+  display: none;
+}
+
+body.fullscreen-reading .floating-controls {
+  display: flex;
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 30px);
+  max-width: 430px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  z-index: 1002;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.floating-start,
+.floating-pause {
+  padding: 10px;
+  font-size: 12px;
+  color: white;
+  white-space: nowrap;
+}
+
+.floating-start {
+  background: #15803d;
+}
+
+.floating-pause {
+  background: #b45309;
+}
+
+.floating-speed {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  color: white;
+  font-size: 11px;
+}
+
+.floating-speed input {
+  width: 100%;
+  min-width: 30px;
+}
+
+.floating-speed span {
+  min-width: 20px;
+}
+
+/* FULL SCREEN READING MODE */
+
+body.fullscreen-reading {
+  background: black;
+}
+
+body.fullscreen-reading .topbar,
+body.fullscreen-reading #welcome,
+body.fullscreen-reading #documentInfo,
+body.fullscreen-reading #progressContainer,
+body.fullscreen-reading #status,
+body.fullscreen-reading #controls,
+body.fullscreen-reading .fullscreen-actions,
+body.fullscreen-reading .theme-section,
+body.fullscreen-reading .margin-section {
+  display: none !important;
+}
+
+body.fullscreen-reading main {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+body.fullscreen-reading .reading-window {
+  height: 100dvh;
+  height: 100vh;
+  min-height: 100vh;
+  border-radius: 0;
+  padding-bottom: 85px;
+}
+
+body.fullscreen-reading .pdf-pages {
+  width: 100% !important;
+}
+
+body.fullscreen-reading .floating-controls {
+  display: flex;
+}
+
+/* EXIT FULL SCREEN BUTTON */
+
+body.fullscreen-reading #exitFullScreenBtn {
+  display: block !important;
+  position: fixed !important;
+  top: 15px !important;
+  right: 15px !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 99999 !important;
+  padding: 12px 16px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  main {
+    padding: 10px;
+  }
+
+  .reading-window {
+    height: 60vh;
+  }
+
+  .document-info {
+    font-size: 13px;
+  }
+
+  .control-group button {
+    flex: 1;
+  }
+
+  body.fullscreen-reading .reading-window {
+    height: 100vh;
+  }
+}
